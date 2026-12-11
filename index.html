@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="sticker">
+<title>Find Out The Healthy Drink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  /* 1. Sticker style tokens */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --tertiary: #0096cc;
+  --error: #c53030;
+  --on-error: #ffffff;
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+  --font-headline: 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-label: 'DM Sans', sans-serif;
+  --rounded: 1.125rem;
+  --rounded-lg: 1.75rem;
+  --rounded-full: 9999px;
+  --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+  --shadow-pink-deep: 0 10px 26px rgb(224 64 160 / 0.3);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+  --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.28);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+  --shadow-sky-deep: 0 10px 26px rgb(0 150 204 / 0.28);
+  --shadow-calories: 0 4px 16px rgb(217 106 0 / 0.14);
+  --shadow-modal: 0 20px 50px rgb(46 26 40 / 0.28);
+  --overlay-backdrop: rgb(46 26 40 / 0.68);
+  --photo-shadow: rgb(46 26 40 / 0.16);
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 2. Shared foundation tokens */
+  --positive: #15803d;
+  --on-positive: #ffffff;
+  --positive-soft: #dcfce7;
+  --positive-bar: #16a34a;
+  --warning: #9a3412;
+  --warning-bar: #d96a00;
+  --error-soft: #fee2e2;
+  --error-bar: #e11d48;
+  --focus: #c2207f;
+
+  /* Differentiated Calories vs Sugar Content modal zone tokens */
+  --calories-surface: #fff4e8;
+  --calories-border: #f3b574;
+  --calories-badge: #ffdcb5;
+  --calories-icon-bg: #d96a00;
+  --sugar-surface: #fdecf6;
+  --sugar-border: #ec8ec6;
+  --sugar-badge: #f7c3e2;
+  --sugar-icon-bg: #c2207f;
+
+  --display-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.5rem);
+  --headline-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+  --subhead-size: clamp(1.02rem, 0.96rem + 0.22vw, 1.15rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --chip-size: 0.6875rem;
+
+  --space-2xs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.875rem;
+  --space-lg: 1.25rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* 3. Malaysian product packaging illustration palette tokens */
+  --stage-mint: #e8fbf3;
+  --stage-sky: #e6f6fe;
+  --stage-peach: #fff2e6;
+  --stage-lemon: #fff9db;
+  --drink-ink: #2e1a28;
+  --drink-white: #ffffff;
+  --drink-cream: #fff9f0;
+  --drink-gold: #f5b700;
+  --drink-lemon: #ffd13b;
+  --drink-lime: #5cc94c;
+  --drink-mint: #1ea866;
+
+  /* Yakult Ace Light & Yakult Ace */
+  --yakult-light-blue: #1c7ed6;
+  --yakult-light-pale: #e7f5ff;
+  --yakult-red: #d92626;
+  --yakult-milk: #fff3e0;
+
+  /* Lactel Yogurts */
+  --lactel-berry-lid: #9b2c6d;
+  --lactel-berry-band: #d63384;
+  --lactel-berry-soft: #fde8f3;
+  --lactel-blueberry: #3b4cca;
+  --lactel-raspberry: #e0245e;
+  --lactel-natural-blue: #1a8cd8;
+  --lactel-natural-soft: #e4f4fd;
+
+  /* Milo & Oligo */
+  --milo-green: #00823b;
+  --milo-green-dark: #005c29;
+  --milo-green-bright: #8cc63f;
+  --milo-choco: #5a321c;
+  --oligo-brown: #6f3b1e;
+  --oligo-brown-dark: #4b2410;
+  --oligo-gold: #eab308;
+  --oligo-cream: #fef3c7;
+
+  /* Coconut Water & Karta */
+  --coconut-shell: #38a169;
+  --coconut-shell-dark: #257a4c;
+  --coconut-water: #dcf4f9;
+  --karta-teal: #0ca678;
+  --karta-mint: #e6fcf5;
+
+  /* V-Soy Multi-Grain & No Sugar Added */
+  --vsoy-purple: #6b3fa0;
+  --vsoy-purple-light: #e5d8f6;
+  --vsoy-tan: #f4e4c1;
+  --vsoy-grain: #d99b26;
+  --vsoy-green: #1b8a4b;
+  --vsoy-green-soft: #dff7e8;
+
+  /* Farm Fresh & Oatside */
+  --farmfresh-sky: #4db8eb;
+  --farmfresh-grass: #4caf50;
+  --farmfresh-red: #d62828;
+  --oatside-beige: #eddcc4;
+  --oatside-brown: #4a2c1d;
+  --oatside-tan: #c89d70;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  overflow-x: clip;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header { position: static !important; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app-canvas {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 10% 14%, var(--surface-container) 0, var(--surface-container) 64px, transparent 65px),
+    radial-gradient(circle at 90% 20%, var(--stage-sky) 0, var(--stage-sky) 80px, transparent 81px),
+    radial-gradient(circle at 84% 86%, var(--surface-container) 0, var(--surface-container) 96px, transparent 97px);
+}
+
+.game-shell {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  container-type: inline-size;
+}
+
+/* Prominent Top Friendly Picture Decoration Banner */
+.welcome-deco-banner {
+  background-color: var(--surface-container-low);
+  background-image:
+    radial-gradient(circle at 12% 28%, var(--stage-mint) 0, var(--stage-mint) 72px, transparent 73px),
+    radial-gradient(circle at 50% 18%, var(--stage-sky) 0, var(--stage-sky) 94px, transparent 95px),
+    radial-gradient(circle at 88% 30%, var(--stage-lemon) 0, var(--stage-lemon) 76px, transparent 77px);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-sky);
+  padding: var(--space-sm) var(--space-lg) var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  overflow: hidden;
+  border: 2px solid var(--surface-container-high);
+}
+
+.banner-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--rounded-full);
+  background-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+.banner-pill-tag {
+  font-family: var(--font-label);
+  font-size: var(--chip-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  background-color: var(--surface-container);
+  border-radius: var(--rounded-full);
+  padding: var(--space-2xs) var(--space-sm);
+  white-space: nowrap;
+}
+
+.banner-right-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Decorative speaker pill (non-interactive for players) */
+.speaker-pill {
+  width: 52px;
+  height: 9px;
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container-high);
+  border: 1.5px solid var(--outline-variant);
+  flex-shrink: 0;
+}
+
+.banner-art-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-art-svg {
+  width: 100%;
+  max-width: 700px;
+  height: 136px;
+  display: block;
+}
+
+/* Screen switching */
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: screenPopIn var(--dur-long) var(--ease-bounce);
+}
+
+.screen.is-active {
+  display: flex;
+}
+
+@keyframes screenPopIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  padding: var(--space-sm) var(--space-xl);
+  min-height: 48px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  text-align: center;
+  transition:
+    transform var(--dur-short) var(--ease-bounce),
+    box-shadow var(--dur-short) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  transform: var(--pop-scale);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: var(--shadow-pink-deep);
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-grape);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  box-shadow: var(--shadow-grape-deep);
+}
+
+.btn-outline {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 2px solid var(--outline);
+  box-shadow: var(--shadow-grape);
+}
+
+.btn-sm {
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+}
+
+/* SCREEN 1: Start Screen */
+.hero-card {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg) var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-md);
+}
+
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.display-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 44ch;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--rounded-full);
+  border: 1.5px solid var(--secondary);
+  color: var(--secondary);
+  background-color: var(--surface-container);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-md);
+}
+
+.hero-visual-stage {
+  background-color: var(--stage-sky);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-sky);
+}
+
+.hero-visual-caption {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  text-align: center;
+}
+
+.returning-strip {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-sm) var(--space-lg);
+}
+
+.returning-strip.is-visible {
+  display: flex;
+}
+
+.returning-stat {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+}
+
+.start-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+/* SCREEN 2: Quiz Screen */
+.quiz-hud {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-full);
+  box-shadow: var(--shadow-sky);
+  padding: var(--space-xs) var(--space-md);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hud-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: nowrap;
+}
+
+.round-pill {
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-xs) var(--space-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.category-pill {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-xs) var(--space-sm);
+  white-space: nowrap;
+}
+
+.progress-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.progress-seg {
+  height: 10px;
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container-high);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-bounce);
+}
+
+.progress-seg.is-current {
+  background-color: var(--tertiary);
+  transform: scaleY(1.2);
+}
+
+.progress-seg.is-correct {
+  background-color: var(--positive-bar);
+}
+
+.progress-seg.is-wrong {
+  background-color: var(--error-bar);
+}
+
+.score-pill {
+  background-color: var(--secondary);
+  color: var(--on-primary);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-xs) var(--space-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.question-banner {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.question-hint {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.question-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+/* Side-by-Side Beverage Choice Grid */
+.choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.choice-card {
+  appearance: none;
+  border: 3px solid transparent;
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  position: relative;
+  transition:
+    transform var(--dur-short) var(--ease-bounce),
+    box-shadow var(--dur-short) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out);
+}
+
+.choice-card:first-child {
+  box-shadow: var(--shadow-pink);
+}
+
+.choice-card:last-child {
+  box-shadow: var(--shadow-sky);
+}
+
+.choice-card:hover {
+  transform: var(--lift);
+}
+
+.choice-card:first-child:hover {
+  box-shadow: var(--shadow-pink-deep);
+}
+
+.choice-card:last-child:hover {
+  box-shadow: var(--shadow-sky-deep);
+}
+
+.choice-card.is-selected {
+  border-color: var(--primary);
+  background-color: var(--surface-container);
+  transform: var(--lift);
+  box-shadow: var(--shadow-pink-deep);
+}
+
+.choice-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.choice-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-xs) var(--space-md);
+}
+
+.choice-card.is-selected .choice-badge {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.choice-side-tag {
+  font-family: var(--font-label);
+  font-size: var(--chip-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.choice-art-stage {
+  width: 100%;
+  min-height: 164px;
+  border-radius: var(--rounded);
+  background-color: var(--stage-sky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+
+.choice-card:first-child .choice-art-stage {
+  background-color: var(--stage-mint);
+}
+
+.choice-card:last-child .choice-art-stage {
+  background-color: var(--stage-peach);
+}
+
+.choice-card:hover .choice-art-stage {
+  transform: scale(1.03);
+}
+
+.choice-art-stage svg {
+  width: 152px;
+  height: 152px;
+  display: block;
+}
+
+.choice-product-photo {
+  width: 152px;
+  height: 152px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 12px var(--photo-shadow));
+}
+
+.choice-product-photo[hidden],
+.choice-fallback-svg[hidden] {
+  display: none;
+}
+
+.choice-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  width: 100%;
+}
+
+.choice-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+
+.choice-sub {
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.quiz-submit-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.quiz-submit-wrap .btn {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Pop-Up Explanation Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-backdrop);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  z-index: 40;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+  animation: modalFadeIn var(--dur-short) var(--ease-out);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.feedback-modal {
+  width: 100%;
+  max-width: 700px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-modal);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: modalPopUp var(--dur-long) var(--ease-bounce);
+}
+
+@keyframes modalPopUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.verdict-pill {
+  border-radius: var(--rounded-full);
+  padding: var(--space-sm) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  flex-shrink: 0;
+}
+
+.verdict-pill.is-correct {
+  background-color: var(--positive);
+  color: var(--on-positive);
+}
+
+.verdict-pill.is-wrong {
+  background-color: var(--error);
+  color: var(--on-error);
+}
+
+.answer-callout {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Distinct, visually differentiated Calories & Sugar Content areas */
+.metrics-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.metric-zone {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border: 2px solid transparent;
+}
+
+.metric-zone.is-calories {
+  background-color: var(--calories-surface);
+  border-color: var(--calories-border);
+  box-shadow: var(--shadow-calories);
+}
+
+.metric-zone.is-sugar {
+  background-color: var(--sugar-surface);
+  border-color: var(--sugar-border);
+  box-shadow: var(--shadow-pink);
+}
+
+.metric-zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-xs);
+}
+
+.metric-zone-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.metric-icon-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--on-primary);
+}
+
+.metric-zone.is-calories .metric-icon-badge {
+  background-color: var(--calories-icon-bg);
+}
+
+.metric-zone.is-sugar .metric-icon-badge {
+  background-color: var(--sugar-icon-bg);
+}
+
+.metric-zone-title {
+  font-family: var(--font-headline);
+  font-size: var(--body-size);
+  font-weight: 800;
+  color: var(--on-surface);
+}
+
+.metric-unit-pill {
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--chip-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--space-2xs) var(--space-sm);
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+.metric-zone.is-calories .metric-unit-pill {
+  background-color: var(--calories-badge);
+}
+
+.metric-zone.is-sugar .metric-unit-pill {
+  background-color: var(--sugar-badge);
+}
+
+.metric-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.bar-label-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+.bar-name-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.mini-chip {
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--chip-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: var(--space-2xs) var(--space-sm);
+  background-color: var(--secondary);
+  color: var(--on-primary);
+}
+
+.mini-chip.is-answer {
+  background-color: var(--positive);
+  color: var(--on-positive);
+}
+
+.bar-val {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 800;
+  color: var(--on-surface);
+}
+
+.lollipop-track {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container-low);
+  overflow: hidden;
+}
+
+.lollipop-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  min-width: 10px;
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.lollipop-fill.is-healthy { background-color: var(--positive-bar); }
+.lollipop-fill.is-moderate { background-color: var(--warning-bar); }
+.lollipop-fill.is-high { background-color: var(--error-bar); }
+
+/* Concise Key Points Comparison */
+.factors-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.section-micro-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.factors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.factor-card {
+  background-color: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border: 2px solid transparent;
+}
+
+.factor-card.is-answer-card {
+  border-color: var(--positive);
+  background-color: var(--positive-soft);
+}
+
+.factor-card-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 800;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.factor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.takeaway-pill {
+  background-color: var(--surface-container);
+  border-left: 4px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0;
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.takeaway-pill strong {
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: var(--space-xs);
+}
+
+.modal-next-btn {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* SCREEN 3: Summary Page */
+.summary-hero-card {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg) var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.summary-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.summary-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.summary-rank {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-label);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.score-summary-card {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-sky);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.score-metrics-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.big-score {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: clamp(2rem, 1.65rem + 1.4vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.accuracy-badge {
+  background-color: var(--secondary);
+  color: var(--on-primary);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.accuracy-bar-track {
+  width: 100%;
+  height: 16px;
+  border-radius: var(--rounded-full);
+  background-color: var(--surface-container-high);
+  overflow: hidden;
+}
+
+.accuracy-bar-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  background-color: var(--tertiary);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.breakdown-item {
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.breakdown-item.is-hit {
+  background-color: var(--positive-soft);
+  color: var(--on-surface);
+}
+
+.breakdown-item.is-miss {
+  background-color: var(--error-soft);
+  color: var(--on-surface);
+}
+
+.breakdown-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.breakdown-q {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.breakdown-drink {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breakdown-status {
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--chip-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: var(--space-2xs) var(--space-sm);
+  white-space: nowrap;
+}
+
+.breakdown-item.is-hit .breakdown-status {
+  background-color: var(--positive);
+  color: var(--on-positive);
+}
+
+.breakdown-item.is-miss .breakdown-status {
+  background-color: var(--error);
+  color: var(--on-error);
+}
+
+.summary-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.summary-actions .btn {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Compact Educational Disclaimer Footer */
+.disclaimer-footer {
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-sm) var(--space-lg);
+  text-align: center;
+}
+
+.disclaimer-text {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  line-height: 1.45;
+}
+
+.disclaimer-text strong {
+  color: var(--secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Admin-Only Google Sheet Records Modal (accessible only via Alt+Shift+A / ?admin=1) */
+.admin-modal {
+  width: 100%;
+  max-width: 920px;
+  max-height: 90dvh;
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-modal);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.admin-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+}
+
+.admin-config-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  background-color: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.admin-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.admin-input-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+}
+
+.admin-url-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+}
+
+.admin-url-input:focus {
+  border-color: var(--primary);
+}
+
+.admin-table-wrap {
+  overflow: auto;
+  border-radius: var(--rounded);
+  background-color: var(--surface-container);
+  flex: 1 1 auto;
+  min-height: 160px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--label-size);
+  text-align: left;
+}
+
+.admin-table th {
+  background-color: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--space-sm) var(--space-md);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: var(--space-sm) var(--space-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr:nth-child(even) {
+  background-color: var(--surface-container-low);
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.admin-status-note {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+/* Container query adaptation inside game shell */
+@container (max-width: 580px) {
+  .welcome-deco-banner {
+    padding: var(--space-sm) var(--space-md) var(--space-xs);
+  }
+  .banner-art-svg {
+    height: 112px;
+  }
+  .hero-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-md);
+  }
+  .quiz-hud {
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-radius: var(--rounded);
+    gap: var(--space-xs) var(--space-sm);
+  }
+  .progress-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .choices-grid {
+    gap: var(--space-sm);
+  }
+  .choice-card {
+    padding: var(--space-sm);
+    gap: var(--space-xs);
+  }
+  .choice-art-stage {
+    min-height: 124px;
+    padding: var(--space-xs);
+  }
+  .choice-art-stage svg,
+  .choice-product-photo {
+    width: 112px;
+    height: 112px;
+  }
+  .breakdown-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobile / Phone full-screen modal view + responsive scrolling adjustments */
+@media (max-width: 640px) {
+  .app-canvas {
+    padding: var(--space-md) var(--space-sm) var(--space-xl);
+  }
+  .banner-art-svg {
+    height: 98px;
+  }
+  .banner-pill-tag {
+    display: none;
+  }
+  .summary-hero-card {
+    padding: var(--space-md);
+  }
+  /* Full-screen view on mobile/phone screens with smooth internal scrolling */
+  #feedback-modal-backdrop {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: var(--surface-container-low);
+  }
+  #feedback-modal-backdrop .feedback-modal {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    border-radius: 0;
+    box-shadow: none;
+    padding: var(--space-md) var(--space-md) var(--space-xl);
+    gap: var(--space-sm);
+  }
+  .metrics-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+  .factors-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+  .modal-next-btn {
+    margin-top: auto;
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="app-canvas">
+  <div class="game-shell" role="region" aria-label="Find Out The Healthy Drink Malaysian nutrition quiz">
+
+    <!-- Prominent Friendly Picture Decoration Banner -->
+    <div class="welcome-deco-banner">
+      <div class="banner-meta-strip">
+        <div class="brand-group">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">Healthy Drink Spotter</span>
+        </div>
+        <div class="banner-right-tools">
+          <span class="banner-pill-tag">Malaysian Picks &amp; Label Guide</span>
+          <span class="speaker-pill" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="banner-art-wrap" aria-hidden="true">
+        <svg class="banner-art-svg" viewBox="0 0 720 144" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft pastel sticker accents -->
+          <circle cx="38" cy="30" r="14" fill="var(--primary-container)" opacity="0.55" />
+          <circle cx="176" cy="24" r="9" fill="var(--drink-lemon)" opacity="0.8" />
+          <circle cx="360" cy="20" r="10" fill="var(--yakult-light-pale)" />
+          <circle cx="546" cy="24" r="9" fill="var(--lactel-berry-soft)" />
+          <circle cx="684" cy="34" r="13" fill="var(--drink-lime)" opacity="0.5" />
+          <polygon points="242,26 245,33 252,34 246,38 248,45 242,41 236,45 238,38 232,34 239,33" fill="var(--drink-gold)" />
+          <polygon points="480,22 483,29 490,30 484,34 486,41 480,37 474,41 476,34 470,30 477,29" fill="var(--primary)" opacity="0.7" />
+          <!-- Friendly counter surface -->
+          <rect x="18" y="122" width="684" height="12" rx="6" fill="var(--outline-variant)" opacity="0.65" />
+          <!-- 1. Yakult Ace Light Bottle -->
+          <g transform="translate(64, 22)">
+            <path d="M 24 14 L 56 14 L 58 24 L 22 24 Z" fill="var(--yakult-light-blue)" stroke="var(--drink-ink)" stroke-width="3" stroke-linejoin="round" />
+            <path d="M 26 24 L 54 24 C 54 34 62 36 62 48 L 62 94 C 62 100 56 104 40 104 C 24 104 18 100 18 94 L 18 48 C 18 36 26 34 26 24 Z" fill="var(--yakult-light-pale)" stroke="var(--drink-ink)" stroke-width="3.2" stroke-linejoin="round" />
+            <rect x="18" y="54" width="44" height="26" fill="var(--yakult-light-blue)" stroke="var(--drink-ink)" stroke-width="2.5" />
+            <rect x="27" y="61" width="26" height="5" rx="2.5" fill="var(--drink-white)" />
+            <rect x="31" y="69" width="18" height="4" rx="2" fill="var(--yakult-light-pale)" />
+          </g>
+          <!-- 2. Fresh Coconut Water -->
+          <g transform="translate(186, 26)">
+            <rect x="52" y="-6" width="8" height="36" rx="4" fill="var(--primary)" stroke="var(--drink-ink)" stroke-width="2.5" transform="rotate(14 56 12)" />
+            <ellipse cx="48" cy="62" rx="34" ry="33" fill="var(--coconut-shell)" stroke="var(--drink-ink)" stroke-width="3.5" />
+            <ellipse cx="48" cy="36" rx="22" ry="9" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="3" />
+            <ellipse cx="48" cy="36" rx="15" ry="5.5" fill="var(--coconut-water)" stroke="var(--drink-ink)" stroke-width="2" />
+            <circle cx="37" cy="64" r="3" fill="var(--drink-white)" />
+            <circle cx="59" cy="64" r="3" fill="var(--drink-white)" />
+            <path d="M 42 72 Q 48 78 54 72" fill="none" stroke="var(--drink-white)" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <!-- 3. Centerpiece: Farm Fresh Milk Carton -->
+          <g transform="translate(314, 14)">
+            <polygon points="24,18 68,18 76,34 16,34" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="3.2" stroke-linejoin="round" />
+            <rect x="38" y="8" width="16" height="10" rx="3" fill="var(--farmfresh-red)" stroke="var(--drink-ink)" stroke-width="2.8" />
+            <rect x="16" y="34" width="60" height="74" rx="4" fill="var(--farmfresh-sky)" stroke="var(--drink-ink)" stroke-width="3.4" />
+            <path d="M 16 78 Q 46 66 76 78 L 76 108 L 16 108 Z" fill="var(--farmfresh-grass)" stroke="var(--drink-ink)" stroke-width="2.5" />
+            <rect x="26" y="42" width="40" height="14" rx="7" fill="var(--farmfresh-red)" stroke="var(--drink-ink)" stroke-width="2.2" />
+            <rect x="33" y="47" width="26" height="4" rx="2" fill="var(--drink-white)" />
+            <ellipse cx="46" cy="88" rx="13" ry="8" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.2" />
+            <circle cx="42" cy="87" r="2.5" fill="var(--drink-ink)" />
+            <circle cx="51" cy="90" r="2.2" fill="var(--drink-ink)" />
+          </g>
+          <!-- 4. Lactel Fat Free Yogurt Mixed Berries Tub -->
+          <g transform="translate(432, 24)">
+            <polygon points="14,30 86,30 76,98 24,98" fill="var(--lactel-berry-soft)" stroke="var(--drink-ink)" stroke-width="3.2" stroke-linejoin="round" />
+            <rect x="9" y="18" width="82" height="14" rx="7" fill="var(--lactel-berry-lid)" stroke="var(--drink-ink)" stroke-width="3" />
+            <rect x="19" y="12" width="62" height="6.5" rx="3.2" fill="var(--lactel-berry-band)" stroke="var(--drink-ink)" stroke-width="2.4" />
+            <polygon points="17,41 83,41 79,64 21,64" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.2" />
+            <rect x="25" y="46" width="50" height="10" rx="5" fill="var(--lactel-berry-band)" />
+            <rect x="33" y="49.5" width="34" height="3.2" rx="1.6" fill="var(--drink-white)" />
+            <circle cx="36" cy="79" r="8" fill="var(--lactel-blueberry)" stroke="var(--drink-ink)" stroke-width="2.4" />
+            <circle cx="33.5" cy="76.5" r="2" fill="var(--drink-white)" opacity="0.75" />
+            <circle cx="64" cy="79" r="8" fill="var(--lactel-raspberry)" stroke="var(--drink-ink)" stroke-width="2.4" />
+            <path d="M 43 75 Q 50 63 57 75 Q 57 90 50 92 Q 43 90 43 75 Z" fill="var(--yakult-red)" stroke="var(--drink-ink)" stroke-width="2.4" />
+            <path d="M 44 69 Q 50 64 56 69" fill="none" stroke="var(--drink-mint)" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <!-- 5. Yakult Ace Bottle -->
+          <g transform="translate(564, 22)">
+            <path d="M 24 14 L 56 14 L 58 24 L 22 24 Z" fill="var(--yakult-red)" stroke="var(--drink-ink)" stroke-width="3" stroke-linejoin="round" />
+            <path d="M 23 24 Q 29 28 35 24 Q 40 28 45 24 Q 51 28 57 24" fill="none" stroke="var(--drink-ink)" stroke-width="2" stroke-linecap="round" />
+            <path d="M 26 24 L 54 24 C 54 34 62 36 62 48 L 58 59 L 62 71 L 62 94 C 62 100 56 104 40 104 C 24 104 18 100 18 94 L 18 71 L 22 59 L 18 48 C 18 36 26 34 26 24 Z" fill="var(--yakult-milk)" stroke="var(--drink-ink)" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M 19 48 L 61 48 L 58 59 L 61 71 L 19 71 L 22 59 Z" fill="var(--yakult-red)" stroke="var(--drink-ink)" stroke-width="2.5" stroke-linejoin="round" />
+            <rect x="26" y="54" width="28" height="6" rx="3" fill="var(--drink-white)" />
+            <rect x="31" y="62" width="18" height="4" rx="2" fill="var(--drink-cream)" opacity="0.9" />
+            <rect x="59" y="79" width="13" height="13" rx="2.5" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.4" transform="rotate(-12 65.5 85.5)" />
+            <rect x="69" y="88" width="11" height="11" rx="2" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.4" transform="rotate(10 74.5 93.5)" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Preloaded uploaded product photo cutouts (referenced by active quiz choices) -->
+    <div id="source-photo-bank" hidden aria-hidden="true">
+      <!-- Yakult -->
+      <img id="source-photo-yakultAceLight" src="Images/yakult-ace-light-Photoroom.png" alt="Yakult Ace Light">
+      <img id="source-photo-yakultAce" src="Images/yakult-ace-Photoroom.png" alt="Yakult Ace">
+      <!-- Lactel Yogurt -->
+      <img id="source-photo-lactelMixedBerries" src="Images/Lactel-Fat-Free-Yogurt-Mixed-Berries-Photoroom.png" alt="Lactel Mixed Berries">
+      <img id="source-photo-lactelNaturalSet" src="Images/Lactel-Natural-Set-Yogurt-Photoroom.png" alt="Lactel Natural Set">
+      <!-- Milo & Oligo -->
+      <img id="source-photo-miloPack" src="Images/milo-Photoroom.png" alt="Milo">
+      <img id="source-photo-oligoChocoMalt" src="Images/Oligo-Choco-Malt-Photoroom.png" alt="Oligo Choco Malt">
+      <!-- Coconut Water -->
+      <img id="source-photo-freshCoconut" src="Images/fresh-coconut-water-Photoroom.png" alt="Fresh Coconut Water">
+      <img id="source-photo-kartaCoconut" src="Images/karta-100-coconut-water-Photoroom.png" alt="Karta Coconut Water">
+      <!-- V-Soy -->
+      <img id="source-photo-vsoyMultiGrain" src="Images/vsoy-200ml-Photoroom.png" alt="V-Soy Multi Grain">
+      <img id="source-photo-vsoyNoSugar" src="Images/vsoy-no-sugar-200ml-Photoroom.png" alt="V-Soy No Sugar Added">
+      <!-- Farm Fresh & Oatside -->
+      <img id="source-photo-farmFreshMilk" src="Images/Farm-Fresh-Fresh-Milk-Photoroom.png" alt="Farm Fresh Milk">
+      <img id="source-photo-oatsideOriginal" src="Images/Oatside-Oat-Milk-(Original)-Photoroom.png" alt="Oatside Oat Milk">
+    </div>
+
+    <!-- SCREEN 1: Start Screen -->
+    <section class="screen is-active" id="screen-start" aria-labelledby="start-heading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="kicker-pill">6-Round Malaysian Drink Quiz</span>
+          <h1 class="display-title" id="start-heading">
+            Find Out The <em>Healthy</em> Drink
+          </h1>
+          <p class="hero-subtitle">
+            From probiotic bottles and yogurt tubs to choco malt, coconut water, soya, and daily milk — pick the healthier drink on the left or right in 6 quick rounds. Look past marketing labels to spot hidden sugar, protein, and additives.
+          </p>
+          <div class="hero-highlights">
+            <span class="tag-chip">6 Malaysian Matchups</span>
+            <span class="tag-chip">Sugar, Calories &amp; Nutrients</span>
+          </div>
+          <div class="start-cta-row">
+            <button type="button" class="btn btn-primary" id="start-quiz-btn" onclick="startQuiz()">
+              Start Quiz &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual-stage" aria-hidden="true">
+          <svg width="230" height="175" viewBox="0 0 240 185" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="44" cy="36" r="13" fill="var(--primary-container)" />
+            <circle cx="196" cy="32" r="10" fill="var(--drink-lemon)" />
+            <circle cx="206" cy="148" r="11" fill="var(--drink-lime)" />
+            <rect x="20" y="158" width="200" height="10" rx="5" fill="var(--outline-variant)" />
+            <!-- Left: Yakult Ace Light -->
+            <g transform="translate(24,42)">
+              <path d="M 14 14 L 44 14 L 46 23 L 12 23 Z" fill="var(--yakult-light-blue)" stroke="var(--drink-ink)" stroke-width="2.8" />
+              <path d="M 16 23 L 42 23 C 42 33 49 36 49 48 L 49 102 C 49 108 44 112 29 112 C 14 112 9 108 9 102 L 9 48 C 9 36 16 33 16 23 Z" fill="var(--yakult-light-pale)" stroke="var(--drink-ink)" stroke-width="3.2" />
+              <rect x="9" y="54" width="40" height="26" fill="var(--yakult-light-blue)" stroke="var(--drink-ink)" stroke-width="2.5" />
+              <rect x="17" y="64" width="24" height="5" rx="2.5" fill="var(--drink-white)" />
+            </g>
+            <!-- Middle: Milo Pack -->
+            <g transform="translate(90,34)">
+              <rect x="8" y="20" width="52" height="100" rx="6" fill="var(--milo-green)" stroke="var(--drink-ink)" stroke-width="3.4" />
+              <path d="M 8 44 Q 34 34 60 44 L 60 62 Q 34 52 8 62 Z" fill="var(--milo-green-bright)" />
+              <circle cx="34" cy="82" r="16" fill="var(--milo-choco)" stroke="var(--drink-white)" stroke-width="2.5" />
+              <rect x="17" y="48" width="34" height="7" rx="3.5" fill="var(--drink-white)" />
+            </g>
+            <!-- Right: V-Soy No Sugar Added -->
+            <g transform="translate(158,34)">
+              <rect x="26" y="10" width="14" height="9" rx="3" fill="var(--vsoy-green)" stroke="var(--drink-ink)" stroke-width="2.5" />
+              <rect x="8" y="19" width="50" height="101" rx="6" fill="var(--vsoy-green-soft)" stroke="var(--drink-ink)" stroke-width="3.4" />
+              <rect x="8" y="19" width="50" height="18" rx="5" fill="var(--vsoy-green)" stroke="var(--drink-ink)" stroke-width="2.5" />
+              <rect x="14" y="52" width="38" height="18" rx="9" fill="var(--vsoy-green)" stroke="var(--drink-ink)" stroke-width="2.2" />
+              <rect x="20" y="59" width="26" height="4" rx="2" fill="var(--drink-white)" />
+              <ellipse cx="26" cy="92" rx="6" ry="4" fill="var(--vsoy-grain)" stroke="var(--drink-ink)" stroke-width="2" transform="rotate(-18 26 92)" />
+              <ellipse cx="42" cy="94" rx="6" ry="4" fill="var(--vsoy-grain)" stroke="var(--drink-ink)" stroke-width="2" transform="rotate(18 42 94)" />
+            </g>
+          </svg>
+          <span class="hero-visual-caption">Pick Left or Right in Each Matchup</span>
+        </div>
+      </div>
+
+      <div class="returning-strip" id="returning-strip">
+        <span class="returning-stat" id="returning-best">Best Score: 0 / 6</span>
+        <span class="returning-stat" id="returning-runs">0 Games Completed</span>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Quiz Screen -->
+    <section class="screen" id="screen-quiz" aria-labelledby="quiz-question-title">
+      <div class="quiz-hud">
+        <div class="hud-pills">
+          <span class="round-pill" id="question-counter-badge">Q 1 / 6</span>
+          <span class="category-pill" id="quiz-category-label">Probiotic Drinks</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-seg is-current" id="seg-0"></div>
+          <div class="progress-seg" id="seg-1"></div>
+          <div class="progress-seg" id="seg-2"></div>
+          <div class="progress-seg" id="seg-3"></div>
+          <div class="progress-seg" id="seg-4"></div>
+          <div class="progress-seg" id="seg-5"></div>
+        </div>
+        <span class="score-pill" id="live-score-pill">Score: 0 / 6</span>
+      </div>
+
+      <div class="question-banner">
+        <p class="question-hint">Tap the healthier drink on the left or right</p>
+        <h2 class="question-heading" id="quiz-question-title">
+          Which cultured probiotic drink is the healthier daily choice for your gut?
+        </h2>
+      </div>
+
+      <!-- Side-by-side 2-column beverage cards -->
+      <div class="choices-grid" id="options-list" role="radiogroup" aria-label="Beverage choices"></div>
+
+      <div class="quiz-submit-wrap">
+        <button type="button" class="btn btn-primary" id="submit-answer-btn" disabled onclick="submitAnswer()">
+          Lock In My Choice
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Summary & Finish Screen -->
+    <section class="screen" id="screen-summary" aria-labelledby="well-done-heading">
+      <div class="summary-hero-card">
+        <div>
+          <h2 class="summary-title" id="well-done-heading">Well <em>Done!</em></h2>
+          <p class="summary-rank" id="summary-rank-text">Healthy Drink Detective</p>
+        </div>
+        <svg width="68" height="68" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="36" cy="36" r="34" fill="var(--stage-lemon)" />
+          <path d="M 18 16 L 54 16 L 49 40 C 47 48 25 48 23 40 Z" fill="var(--drink-gold)" stroke="var(--drink-ink)" stroke-width="3" stroke-linejoin="round" />
+          <path d="M 18 21 C 8 21 8 36 21 36" fill="none" stroke="var(--drink-ink)" stroke-width="3" stroke-linecap="round" />
+          <path d="M 54 21 C 64 21 64 36 51 36" fill="none" stroke="var(--drink-ink)" stroke-width="3" stroke-linecap="round" />
+          <rect x="32" y="46" width="8" height="10" fill="var(--drink-ink)" />
+          <rect x="22" y="54" width="28" height="7" rx="3.5" fill="var(--primary)" stroke="var(--drink-ink)" stroke-width="2.5" />
+          <polygon points="36,21 38.5,28 45.5,28 40,32.5 42,39.5 36,35 30,39.5 32,32.5 26.5,28 33.5,28" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="score-summary-card">
+        <div class="score-metrics-row">
+          <span class="big-score" id="final-score-text">0 / 6</span>
+          <span class="accuracy-badge" id="final-accuracy-badge">0% Accuracy</span>
+        </div>
+        <div class="accuracy-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="accuracy-progressbar">
+          <div class="accuracy-bar-fill" id="accuracy-bar-fill" style="width: 0%;"></div>
+        </div>
+        <div class="breakdown-grid" id="summary-breakdown-grid" aria-label="Question breakdown"></div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" class="btn btn-primary" id="play-again-btn" onclick="playAgain()">
+          Play Again &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- Clear Educational Image Disclaimer Notice -->
+    <footer class="disclaimer-footer" role="contentinfo">
+      <p class="disclaimer-text">
+        <strong>Notice:</strong> All product pictures are sourced from the Internet for educational purposes.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Pop-up Explanation Modal (Concise Key Points + Distinct Calories & Sugar Areas + Full-Screen on Mobile) -->
+  <div
+    class="modal-backdrop"
+    id="feedback-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="feedback-header-text"
+  >
+    <div class="feedback-modal">
+      <div class="verdict-pill is-correct" id="feedback-header-badge">
+        <span id="feedback-header-text">Correct!</span>
+        <span id="feedback-points-tag">+1 PT</span>
+      </div>
+
+      <div class="answer-callout" id="feedback-target-title">
+        Healthier Pick: Yakult Ace Light
+      </div>
+
+      <!-- Visually differentiated Calories vs Sugar Content cards -->
+      <div class="metrics-split-grid">
+        <section class="metric-zone is-calories" aria-label="Calories comparison">
+          <div class="metric-zone-head">
+            <span class="metric-zone-title-wrap">
+              <span class="metric-icon-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13.5 2.5C13.5 2.5 19 6.8 19 12.2C19 16.5 15.9 20 12 20C8.1 20 5 16.5 5 12.2C5 9.6 6.3 7.2 8.1 5.6C8.1 7.6 9.3 8.8 10.5 8.8C11.9 8.8 12.7 7.4 12.7 5.5C12.7 4.4 13.1 3.3 13.5 2.5Z"/>
+                </svg>
+              </span>
+              <span class="metric-zone-title">Calories</span>
+            </span>
+            <span class="metric-unit-pill" id="comparison-unit-label">kcal / 80 ml</span>
+          </div>
+          <div class="metric-bars-list" id="calorie-bars-container"></div>
+        </section>
+
+        <section class="metric-zone is-sugar" aria-label="Sugar content comparison">
+          <div class="metric-zone-head">
+            <span class="metric-zone-title-wrap">
+              <span class="metric-icon-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"/>
+                  <path d="M12 12L20 7.5"/>
+                  <path d="M12 12V21"/>
+                  <path d="M12 12L4 7.5"/>
+                </svg>
+              </span>
+              <span class="metric-zone-title">Sugar Content</span>
+            </span>
+            <span class="metric-unit-pill" id="sugar-unit-label">g &amp; tsp / 80 ml</span>
+          </div>
+          <div class="metric-bars-list" id="sugar-bars-container"></div>
+        </section>
+      </div>
+
+      <!-- Concise scannable key points -->
+      <div class="factors-section">
+        <span class="section-micro-label">Key Points</span>
+        <div class="factors-grid" id="factors-comparison-grid"></div>
+      </div>
+
+      <p class="takeaway-pill" id="feedback-explanation"></p>
+
+      <button type="button" class="btn btn-primary modal-next-btn" id="next-question-btn" onclick="nextQuestion()">
+        Next Question &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin-Only Google Sheet Records Modal (hidden from regular players) -->
+  <div class="modal-backdrop" id="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="admin-modal">
+      <div class="admin-header">
+        <h2 class="admin-title" id="admin-modal-title">Admin Database &mdash; Quiz Submissions</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal()">Close</button>
+      </div>
+
+      <div class="admin-config-row">
+        <div class="admin-input-group">
+          <label class="admin-input-label" for="admin-webapp-url">Google Apps Script Web App URL (optional override)</label>
+          <input
+            type="url"
+            class="admin-url-input"
+            id="admin-webapp-url"
+            placeholder="Paste Apps Script /exec URL to override or sync"
+          >
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveWebAppUrl()">Save URL</button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" aria-label="Logged quiz submissions">
+          <thead>
+            <tr>
+              <th>Time_Stamp</th>
+              <th>Q1</th>
+              <th>Q2</th>
+              <th>Q3</th>
+              <th>Q4</th>
+              <th>Q5</th>
+              <th>Q6</th>
+              <th>Score</th>
+              <th>Total</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-actions">
+        <p class="admin-status-note" id="admin-status-note">0 rows logged.</p>
+        <div class="admin-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="admin-clear-btn" onclick="clearAdminLogs(this)">Clear Logs</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportSheetsCsv()">Export Google Sheets CSV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<api-shim></api-shim>
+<script>
+const REAL_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzADB9mVf9eQ-u30RL3B9llc_hI4NhKCMYh5Ld9HcFRRVoXTWxW7SgzCQxW2IU92rgHRQ/exec";
+
+function sendResultsToSheet() {
+  if (!REAL_WEB_APP_URL) return;
+
+  const payload = {
+    q1: questionResults[0] ? questionResults[0].picked : "",
+    q2: questionResults[1] ? questionResults[1].picked : "",
+    q3: questionResults[2] ? questionResults[2].picked : "",
+    q4: questionResults[3] ? questionResults[3].picked : "",
+    q5: questionResults[4] ? questionResults[4].picked : "",
+    q6: questionResults[5] ? questionResults[5].picked : "",
+    score: score,
+    total: 6,
+    accuracy: Math.round((score / 6) * 100) + "%"
+  };
+
+  console.log("正在发送数据到 Google Sheet...", payload);
+
+  fetch(REAL_WEB_APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" }, // 必须用 text/plain 规避 Google 的跨域拦截
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.text())
+  .then(text => console.log("✅ Google Sheet 返回:", text))
+  .catch(err => console.error("❌ 发送失败:", err));
+}
+
+const CHOICE_SVGS = {
+  yakultAceLight: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="30" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <path d="M 48 18 L 92 18 L 95 28 L 45 28 Z" fill="var(--yakult-light-blue)" stroke="var(--drink-ink)" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M 46 28 Q 52 33 58 28 Q 64 33 70 28 Q 76 33 82 28 Q 88 33 94 28" fill="none" stroke="var(--drink-ink)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 52 29 L 88 29 C 88 40 99 44 99 57 L 94 70 L 99 84 L 99 114 C 99 121 91 125 70 125 C 49 125 41 121 41 114 L 41 84 L 46 70 L 41 57 C 41 44 52 40 52 29 Z" fill="var(--yakult-light-pale)" stroke="var(--drink-ink)" stroke-width="3.8" stroke-linejoin="round" />
+    <path d="M 46 92 L 94 92 L 94 113 C 94 117 86 120 70 120 C 54 120 46 117 46 113 Z" fill="var(--yakult-milk)" opacity="0.85" />
+    <path d="M 43 56 L 97 56 L 93 70 L 97 84 L 43 84 L 47 70 Z" fill="var(--yakult-light-blue)" stroke="var(--drink-ink)" stroke-width="3" stroke-linejoin="round" />
+    <rect x="52" y="61" width="36" height="7" rx="3.5" fill="var(--drink-white)" />
+    <rect x="56" y="72" width="28" height="7" rx="3.5" fill="var(--drink-lemon)" />
+    <circle cx="105" cy="36" r="14" fill="var(--yakult-light-blue)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <path d="M 105 28 L 105 44 M 99 38 L 105 44 L 111 38" fill="none" stroke="var(--drink-white)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>`,
+  yakultAce: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="30" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <path d="M 48 18 L 92 18 L 95 28 L 45 28 Z" fill="var(--yakult-red)" stroke="var(--drink-ink)" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M 46 28 Q 52 33 58 28 Q 64 33 70 28 Q 76 33 82 28 Q 88 33 94 28" fill="none" stroke="var(--drink-ink)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 52 29 L 88 29 C 88 40 99 44 99 57 L 94 70 L 99 84 L 99 114 C 99 121 91 125 70 125 C 49 125 41 121 41 114 L 41 84 L 46 70 L 41 57 C 41 44 52 40 52 29 Z" fill="var(--yakult-milk)" stroke="var(--drink-ink)" stroke-width="3.8" stroke-linejoin="round" />
+    <path d="M 43 56 L 97 56 L 93 70 L 97 84 L 43 84 L 47 70 Z" fill="var(--yakult-red)" stroke="var(--drink-ink)" stroke-width="3" stroke-linejoin="round" />
+    <rect x="51" y="62" width="38" height="8" rx="4" fill="var(--drink-white)" />
+    <rect x="58" y="73" width="24" height="5" rx="2.5" fill="var(--drink-cream)" opacity="0.85" />
+    <rect x="96" y="96" width="16" height="16" rx="3" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.6" transform="rotate(-12 104 104)" />
+    <rect x="108" y="106" width="14" height="14" rx="3" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.6" transform="rotate(10 115 113)" />
+  </svg>`,
+  lactelMixedBerries: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="124" rx="44" ry="7" fill="var(--outline-variant)" opacity="0.7" />
+    <polygon points="24,42 116,42 104,120 36,120" fill="var(--lactel-berry-soft)" stroke="var(--drink-ink)" stroke-width="3.8" stroke-linejoin="round" />
+    <rect x="18" y="28" width="104" height="16" rx="8" fill="var(--lactel-berry-lid)" stroke="var(--drink-ink)" stroke-width="3.5" />
+    <rect x="30" y="22" width="80" height="7" rx="3.5" fill="var(--lactel-berry-band)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <polygon points="27,54 113,54 108,82 32,82" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.5" />
+    <rect x="38" y="59" width="64" height="11" rx="5.5" fill="var(--lactel-berry-band)" />
+    <rect x="48" y="62.5" width="44" height="4" rx="2" fill="var(--drink-white)" />
+    <circle cx="52" cy="98" r="10" fill="var(--lactel-blueberry)" stroke="var(--drink-ink)" stroke-width="2.6" />
+    <circle cx="49" cy="95" r="2.5" fill="var(--drink-white)" opacity="0.7" />
+    <circle cx="88" cy="98" r="10" fill="var(--lactel-raspberry)" stroke="var(--drink-ink)" stroke-width="2.6" />
+    <path d="M 62 94 Q 70 80 78 94 Q 78 112 70 114 Q 62 112 62 94 Z" fill="var(--yakult-red)" stroke="var(--drink-ink)" stroke-width="2.6" />
+    <path d="M 63 87 Q 70 81 77 87" fill="none" stroke="var(--drink-mint)" stroke-width="3.5" stroke-linecap="round" />
+  </svg>`,
+  lactelNaturalSet: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="124" rx="44" ry="7" fill="var(--outline-variant)" opacity="0.7" />
+    <polygon points="24,42 116,42 104,120 36,120" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="3.8" stroke-linejoin="round" />
+    <rect x="18" y="28" width="104" height="16" rx="8" fill="var(--lactel-natural-blue)" stroke="var(--drink-ink)" stroke-width="3.5" />
+    <rect x="30" y="22" width="80" height="7" rx="3.5" fill="var(--lactel-natural-soft)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <polygon points="27,54 113,54 106,92 34,92" fill="var(--lactel-natural-soft)" stroke="var(--drink-ink)" stroke-width="2.5" />
+    <rect x="38" y="60" width="64" height="12" rx="6" fill="var(--lactel-natural-blue)" />
+    <rect x="46" y="64" width="48" height="4" rx="2" fill="var(--drink-white)" />
+    <path d="M 52 104 Q 61 92 70 100 Q 79 92 88 104 Q 70 114 52 104 Z" fill="var(--drink-cream)" stroke="var(--drink-ink)" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M 88 94 L 104 82" stroke="var(--lactel-natural-blue)" stroke-width="4" stroke-linecap="round" />
+    <circle cx="48" cy="83" r="3" fill="var(--lactel-natural-blue)" />
+    <circle cx="92" cy="83" r="3" fill="var(--lactel-natural-blue)" />
+  </svg>`,
+  miloPack: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="38" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <path d="M 102 30 L 102 104" stroke="var(--milo-green-bright)" stroke-width="7" stroke-linecap="round" />
+    <path d="M 102 30 L 116 24" stroke="var(--milo-green-bright)" stroke-width="6" stroke-linecap="round" />
+    <path d="M 102 30 L 102 104" stroke="var(--drink-ink)" stroke-width="2.5" stroke-linecap="round" opacity="0.35" />
+    <rect x="32" y="20" width="68" height="102" rx="7" fill="var(--milo-green)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <rect x="32" y="20" width="68" height="12" rx="4" fill="var(--milo-green-dark)" stroke="var(--drink-ink)" stroke-width="3" />
+    <path d="M 32 42 Q 66 32 100 42 L 100 66 Q 66 56 32 66 Z" fill="var(--milo-green-bright)" stroke="var(--drink-ink)" stroke-width="2.5" />
+    <rect x="42" y="45" width="48" height="12" rx="6" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.2" />
+    <rect x="48" y="49" width="36" height="4" rx="2" fill="var(--milo-green-dark)" />
+    <circle cx="66" cy="92" r="20" fill="var(--milo-choco)" stroke="var(--drink-white)" stroke-width="3" />
+    <polygon points="67,78 60,92 67,92 64,105 74,89 67,89" fill="var(--drink-lemon)" />
+  </svg>`,
+  oligoChocoMalt: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="36" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <rect x="40" y="18" width="60" height="11" rx="4" fill="var(--oligo-gold)" stroke="var(--drink-ink)" stroke-width="3.2" />
+    <rect x="36" y="29" width="68" height="92" rx="10" fill="var(--oligo-brown)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <path d="M 36 52 Q 70 40 104 52 L 104 82 Q 70 94 36 82 Z" fill="var(--oligo-gold)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <rect x="44" y="59" width="52" height="14" rx="7" fill="var(--oligo-brown-dark)" stroke="var(--drink-white)" stroke-width="2" />
+    <rect x="51" y="64" width="38" height="4" rx="2" fill="var(--oligo-cream)" />
+    <path d="M 46 98 Q 70 90 94 98" fill="none" stroke="var(--oligo-cream)" stroke-width="4" stroke-linecap="round" />
+    <ellipse cx="58" cy="108" rx="6" ry="3.5" fill="var(--oligo-gold)" transform="rotate(-20 58 108)" />
+    <ellipse cx="70" cy="109" rx="6" ry="3.5" fill="var(--oligo-gold)" />
+    <ellipse cx="82" cy="108" rx="6" ry="3.5" fill="var(--oligo-gold)" transform="rotate(20 82 108)" />
+  </svg>`,
+  freshCoconut: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="125" rx="42" ry="7" fill="var(--outline-variant)" opacity="0.7" />
+    <rect x="78" y="10" width="9" height="46" rx="4.5" fill="var(--primary)" stroke="var(--drink-ink)" stroke-width="2.6" transform="rotate(14 82 33)" />
+    <ellipse cx="70" cy="84" rx="44" ry="40" fill="var(--coconut-shell)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <path d="M 30 78 Q 52 114 74 122" fill="none" stroke="var(--coconut-shell-dark)" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+    <ellipse cx="70" cy="52" rx="30" ry="12" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="3.4" />
+    <ellipse cx="70" cy="52" rx="20" ry="7.5" fill="var(--coconut-water)" stroke="var(--drink-ink)" stroke-width="2.2" />
+    <circle cx="56" cy="86" r="3.4" fill="var(--drink-white)" />
+    <circle cx="84" cy="86" r="3.4" fill="var(--drink-white)" />
+    <path d="M 62 95 Q 70 102 78 95" fill="none" stroke="var(--drink-white)" stroke-width="3.4" stroke-linecap="round" />
+  </svg>`,
+  kartaCoconut: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="36" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <rect x="64" y="13" width="18" height="10" rx="3" fill="var(--karta-teal)" stroke="var(--drink-ink)" stroke-width="3" />
+    <rect x="36" y="23" width="68" height="100" rx="7" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <path d="M 36 23 L 104 23 L 104 42 Q 70 50 36 42 Z" fill="var(--karta-teal)" stroke="var(--drink-ink)" stroke-width="2.5" />
+    <path d="M 36 96 Q 70 88 104 96 L 104 123 L 36 123 Z" fill="var(--karta-mint)" stroke="var(--drink-ink)" stroke-width="2.5" />
+    <circle cx="70" cy="64" r="17" fill="var(--karta-teal)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <rect x="57" y="61" width="26" height="6" rx="3" fill="var(--drink-white)" />
+    <circle cx="70" cy="104" r="11" fill="var(--coconut-shell)" stroke="var(--drink-ink)" stroke-width="2.4" />
+    <circle cx="70" cy="104" r="6" fill="var(--drink-white)" />
+  </svg>`,
+  vsoyMultiGrain: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="36" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <rect x="64" y="13" width="18" height="10" rx="3" fill="var(--vsoy-purple)" stroke="var(--drink-ink)" stroke-width="3" />
+    <rect x="36" y="23" width="68" height="100" rx="7" fill="var(--vsoy-tan)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <path d="M 36 23 L 104 23 L 104 46 L 36 46 Z" fill="var(--vsoy-purple)" stroke="var(--drink-ink)" stroke-width="2.6" />
+    <rect x="50" y="31" width="40" height="7" rx="3.5" fill="var(--drink-white)" />
+    <rect x="42" y="56" width="56" height="18" rx="9" fill="var(--vsoy-purple-light)" stroke="var(--vsoy-purple)" stroke-width="2.5" />
+    <rect x="50" y="63" width="40" height="4.5" rx="2.2" fill="var(--vsoy-purple)" />
+    <ellipse cx="56" cy="96" rx="7" ry="4.5" fill="var(--vsoy-grain)" stroke="var(--drink-ink)" stroke-width="2.2" transform="rotate(-20 56 96)" />
+    <ellipse cx="70" cy="92" rx="7" ry="4.5" fill="var(--drink-lemon)" stroke="var(--drink-ink)" stroke-width="2.2" />
+    <ellipse cx="84" cy="96" rx="7" ry="4.5" fill="var(--vsoy-grain)" stroke="var(--drink-ink)" stroke-width="2.2" transform="rotate(20 84 96)" />
+    <circle cx="63" cy="108" r="4.5" fill="var(--vsoy-purple)" stroke="var(--drink-ink)" stroke-width="2" />
+    <circle cx="77" cy="108" r="4.5" fill="var(--vsoy-grain)" stroke="var(--drink-ink)" stroke-width="2" />
+  </svg>`,
+  vsoyNoSugar: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="36" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <rect x="64" y="13" width="18" height="10" rx="3" fill="var(--vsoy-green)" stroke="var(--drink-ink)" stroke-width="3" />
+    <rect x="36" y="23" width="68" height="100" rx="7" fill="var(--vsoy-green-soft)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <path d="M 36 23 L 104 23 L 104 46 L 36 46 Z" fill="var(--vsoy-green)" stroke="var(--drink-ink)" stroke-width="2.6" />
+    <rect x="50" y="31" width="40" height="7" rx="3.5" fill="var(--drink-white)" />
+    <rect x="41" y="55" width="58" height="22" rx="11" fill="var(--vsoy-green)" stroke="var(--drink-ink)" stroke-width="2.4" />
+    <rect x="49" y="61" width="42" height="4.5" rx="2.2" fill="var(--drink-white)" />
+    <rect x="54" y="68" width="32" height="3.5" rx="1.75" fill="var(--drink-lemon)" />
+    <ellipse cx="56" cy="98" rx="7" ry="4.5" fill="var(--vsoy-grain)" stroke="var(--drink-ink)" stroke-width="2.2" transform="rotate(-20 56 98)" />
+    <ellipse cx="70" cy="94" rx="7" ry="4.5" fill="var(--drink-lemon)" stroke="var(--drink-ink)" stroke-width="2.2" />
+    <ellipse cx="84" cy="98" rx="7" ry="4.5" fill="var(--vsoy-grain)" stroke="var(--drink-ink)" stroke-width="2.2" transform="rotate(20 84 98)" />
+    <path d="M 65 112 Q 70 104 75 112 Q 70 116 65 112 Z" fill="var(--vsoy-green)" stroke="var(--drink-ink)" stroke-width="2" />
+  </svg>`,
+  farmFreshMilk: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="38" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <rect x="65" y="13" width="16" height="9" rx="3" fill="var(--farmfresh-red)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <polygon points="40,22 100,22 106,38 34,38" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="3.6" stroke-linejoin="round" />
+    <rect x="34" y="38" width="72" height="84" rx="5" fill="var(--farmfresh-sky)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <ellipse cx="56" cy="52" rx="14" ry="7" fill="var(--drink-white)" opacity="0.85" />
+    <path d="M 34 86 Q 58 72 80 84 Q 94 78 106 86 L 106 122 L 34 122 Z" fill="var(--farmfresh-grass)" stroke="var(--drink-ink)" stroke-width="2.6" />
+    <rect x="44" y="46" width="52" height="17" rx="8.5" fill="var(--farmfresh-red)" stroke="var(--drink-ink)" stroke-width="2.4" />
+    <rect x="52" y="52.5" width="36" height="4.5" rx="2.2" fill="var(--drink-white)" />
+    <ellipse cx="70" cy="100" rx="16" ry="10" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.5" />
+    <circle cx="64" cy="98" r="3.2" fill="var(--drink-ink)" />
+    <circle cx="76" cy="102" r="2.8" fill="var(--drink-ink)" />
+    <circle cx="84" cy="94" r="6" fill="var(--drink-white)" stroke="var(--drink-ink)" stroke-width="2.4" />
+  </svg>`,
+  oatsideOriginal: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="70" cy="126" rx="38" ry="6" fill="var(--outline-variant)" opacity="0.7" />
+    <rect x="65" y="13" width="16" height="9" rx="3" fill="var(--oatside-brown)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <polygon points="40,22 100,22 106,38 34,38" fill="var(--oatside-brown)" stroke="var(--drink-ink)" stroke-width="3.6" stroke-linejoin="round" />
+    <rect x="34" y="38" width="72" height="84" rx="5" fill="var(--oatside-beige)" stroke="var(--drink-ink)" stroke-width="3.8" />
+    <circle cx="56" cy="60" r="6" fill="var(--oatside-brown)" />
+    <circle cx="84" cy="60" r="6" fill="var(--oatside-brown)" />
+    <circle cx="70" cy="70" r="16" fill="var(--oatside-tan)" stroke="var(--drink-ink)" stroke-width="2.8" />
+    <circle cx="64" cy="68" r="2.4" fill="var(--drink-ink)" />
+    <circle cx="76" cy="68" r="2.4" fill="var(--drink-ink)" />
+    <ellipse cx="70" cy="74" rx="5" ry="3.5" fill="var(--drink-cream)" />
+    <circle cx="70" cy="73" r="1.8" fill="var(--drink-ink)" />
+    <rect x="42" y="96" width="56" height="15" rx="7.5" fill="var(--oatside-brown)" />
+    <rect x="50" y="101.5" width="40" height="4" rx="2" fill="var(--oatside-beige)" />
+  </svg>`
+};
+
+const PHOTO_BANK_IDS = {
+  yakultAceLight: `source-photo-yakultAceLight`,
+  yakultAce: `source-photo-yakultAce`,
+  lactelMixedBerries: `source-photo-lactelMixedBerries`,
+  lactelNaturalSet: `source-photo-lactelNaturalSet`,
+  miloPack: `source-photo-miloPack`,
+  oligoChocoMalt: `source-photo-oligoChocoMalt`,
+  freshCoconut: `source-photo-freshCoconut`,
+  kartaCoconut: `source-photo-kartaCoconut`,
+  vsoyMultiGrain: `source-photo-vsoyMultiGrain`,
+  vsoyNoSugar: `source-photo-vsoyNoSugar`,
+  farmFreshMilk: `source-photo-farmFreshMilk`,
+  oatsideOriginal: `source-photo-oatsideOriginal`
+};
+
+const QUIZ_DATA = [
+  {
+    id: `yakult-comparison`,
+    category: `Probiotic Drinks`,
+    shortLabel: `Yakult`,
+    unit: `kcal / 80 ml`,
+    sugarUnit: `g & tsp / 80 ml`,
+    targetLabel: `Healthier Pick: Yakult Ace Light`,
+    question: `Which cultured probiotic drink is the healthier daily choice for your gut?`,
+    correctIndex: 0,
+    options: [
+      {
+        letter: `A`,
+        side: `Left`,
+        name: `Yakult Ace Light`,
+        sub: `80 ml / Serving`,
+        kcal: 37,
+        sugarG: 4.7,
+        sugarNote: `4.7 g (~1.2 tsp)`,
+        factors: [
+          `62% less sugar than original`,
+          `30 billion Shirota probiotics`,
+          `Added Vitamin D, B6 & B12`
+        ],
+        svgKey: `yakultAceLight`
+      },
+      {
+        letter: `B`,
+        side: `Right`,
+        name: `Yakult Ace`,
+        sub: `80 ml / Serving`,
+        kcal: 60,
+        sugarG: 12.6,
+        sugarNote: `12.6 g (~3.2 tsp)`,
+        factors: [
+          `12.6 g sugar in one 80 ml bottle`,
+          `~3.2 tsp of added sugar`,
+          `Same probiotic count as Light`
+        ],
+        svgKey: `yakultAce`
+      }
+    ],
+    takeaway: `Yakult Ace Light gives you the exact same 30 billion live Shirota probiotics while cutting ~2 teaspoons of sugar per tiny 80 ml bottle.`
+  },
+  {
+    id: `lactel-yogurt`,
+    category: `Yogurt`,
+    shortLabel: `Yogurt`,
+    unit: `kcal / 470 ml`,
+    sugarUnit: `g & tsp / 470 ml`,
+    targetLabel: `Healthier Pick: Lactel Natural Set Yogurt`,
+    question: `Which Lactel yogurt tub is healthier for breakfast or snacking?`,
+    correctIndex: 1,
+    options: [
+      {
+        letter: `A`,
+        side: `Left`,
+        name: `Lactel Fat Free Yogurt Mixed Berries`,
+        sub: `470 ml / Serving`,
+        kcal: 310,
+        sugarG: 51,
+        sugarNote: `51 g (~12.8 tsp)`,
+        factors: [
+          `Added cane sugar & berry syrup`,
+          `Over double the total sugar`,
+          `Lower protein (~15.5 g / tub)`
+        ],
+        svgKey: `lactelMixedBerries`
+      },
+      {
+        letter: `B`,
+        side: `Right`,
+        name: `Lactel Natural Set Yogurt`,
+        sub: `470 ml / Serving`,
+        kcal: 291,
+        sugarG: 24,
+        sugarNote: `24 g (0 g added)`,
+        factors: [
+          `0 g added cane sugar`,
+          `Only natural milk lactose`,
+          `Higher protein (~18 g / tub)`
+        ],
+        svgKey: `lactelNaturalSet`
+      }
+    ],
+    takeaway: `Don't be fooled by "Fat Free"—Mixed Berries packs ~27 g of added sugar per tub, while Natural Set has zero added sugar and more protein.`
+  },
+  {
+    id: `choco-malt`,
+    category: `Chocolate Malt`,
+    shortLabel: `Malt`,
+    unit: `kcal / 240 ml`,
+    sugarUnit: `g & tsp / 240 ml`,
+    targetLabel: `Healthier Pick: Milo`,
+    question: `Which chocolate malt drink is the healthier pick for your break?`,
+    correctIndex: 0,
+    options: [
+      {
+        letter: `A`,
+        side: `Left`,
+        name: `Milo`,
+        sub: `240 ml / Serving`,
+        kcal: 151,
+        sugarG: 15.6,
+        sugarNote: `15.6 g (~3.9 tsp)`,
+        factors: [
+          `~30% less sugar than Oligo`,
+          `Double the protein (~4.8 g)`,
+          `Healthier Choice Logo profile`
+        ],
+        svgKey: `miloPack`
+      },
+      {
+        letter: `B`,
+        side: `Right`,
+        name: `Oligo Choco Malt`,
+        sub: `240 ml / Serving`,
+        kcal: 175,
+        sugarG: 22.6,
+        sugarNote: `22.6 g (~5.6 tsp)`,
+        factors: [
+          `22.6 g sugar (~5.6 tsp)`,
+          `Lower protein (~2.4 g)`,
+          `Higher palm creamer calories`
+        ],
+        svgKey: `oligoChocoMalt`
+      }
+    ],
+    takeaway: `Ready-to-drink Milo carries Malaysia's Healthier Choice profile with double the protein and ~1.7 teaspoons less sugar than Oligo.`
+  },
+  {
+    id: `coconut-hydration`,
+    category: `Coconut Water`,
+    shortLabel: `Coconut`,
+    unit: `kcal / 100 ml`,
+    sugarUnit: `g & tsp / 100 ml`,
+    targetLabel: `Healthier Pick: Fresh Coconut Water`,
+    question: `Which coconut water gives cleaner natural hydration?`,
+    correctIndex: 0,
+    options: [
+      {
+        letter: `A`,
+        side: `Left`,
+        name: `Fresh Coconut Water`,
+        sub: `100 ml`,
+        kcal: 19,
+        sugarG: 2.6,
+        sugarNote: `2.6 g (~0.7 tsp)`,
+        factors: [
+          `Nearly half the sugar (2.6 g)`,
+          `Higher natural potassium (~250 mg)`,
+          `Unpasteurised fresh Vitamin C`
+        ],
+        svgKey: `freshCoconut`
+      },
+      {
+        letter: `B`,
+        side: `Right`,
+        name: `Karta 100% Coconut Water`,
+        sub: `100 ml`,
+        kcal: 22,
+        sugarG: 4.8,
+        sugarNote: `4.8 g (~1.2 tsp)`,
+        factors: [
+          `Higher natural sugar (4.8 g)`,
+          `UHT heat-processed carton`,
+          `Still 0 g added cane sugar`
+        ],
+        svgKey: `kartaCoconut`
+      }
+    ],
+    takeaway: `Both skip added cane sugar, but fresh young coconut water has nearly half the natural sugar and more potassium than UHT cartons.`
+  },
+  {
+    id: `vsoy-multigrain`,
+    category: `Soya & Grains`,
+    shortLabel: `V-Soy`,
+    unit: `kcal / 200 ml`,
+    sugarUnit: `g & tsp / 200 ml`,
+    targetLabel: `Healthier Pick: V-Soy Multigrain No Sugar Added`,
+    question: `Which V-Soy carton delivers multigrain nutrition without a sugar spike?`,
+    correctIndex: 1,
+    options: [
+      {
+        letter: `A`,
+        side: `Left`,
+        name: `V-Soy Multi-Grain Soya Bean Milk`,
+        sub: `200 ml / Serving`,
+        kcal: 136,
+        sugarG: 12.0,
+        sugarNote: `12.0 g (~3.0 tsp)`,
+        factors: [
+          `Added cane & brown sugar`,
+          `12.0 g sugar per 200 ml`,
+          `Higher calories per serving`
+        ],
+        svgKey: `vsoyMultiGrain`
+      },
+      {
+        letter: `B`,
+        side: `Right`,
+        name: `V-Soy Multigrain No Sugar Added`,
+        sub: `200 ml / Serving`,
+        kcal: 86,
+        sugarG: 1.8,
+        sugarNote: `1.8 g (0 g added)`,
+        factors: [
+          `85% less sugar (1.8 g per 200 ml)`,
+          `0 g added cane sugar`,
+          `Full soy & multigrain protein`
+        ],
+        svgKey: `vsoyNoSugar`
+      }
+    ],
+    takeaway: `Switching to the green No Sugar Added V-Soy 200 ml carton cuts 85% of the sugar (from 12.0 g down to 1.8 g per serving) while keeping all the soy, oat, and sesame goodness.`
+  },
+  {
+    id: `daily-milk`,
+    category: `Daily Milk`,
+    shortLabel: `Milk`,
+    unit: `kcal / 100 ml`,
+    sugarUnit: `g & tsp / 100 ml`,
+    targetLabel: `Healthier Pick: Farm Fresh Fresh Milk`,
+    question: `Which everyday milk is the more nutrient-dense choice?`,
+    correctIndex: 0,
+    options: [
+      {
+        letter: `A`,
+        side: `Left`,
+        name: `Farm Fresh Fresh Milk`,
+        sub: `100 ml`,
+        kcal: 62,
+        sugarG: 4.6,
+        sugarNote: `4.6 g natural lactose`,
+        factors: [
+          `3.4x more protein (3.4 g vs 1.0 g)`,
+          `Natural bioavailable calcium`,
+          `Zero added seed oil or gums`
+        ],
+        svgKey: `farmFreshMilk`
+      },
+      {
+        letter: `B`,
+        side: `Right`,
+        name: `Oatside Oat Milk (Original)`,
+        sub: `100 ml`,
+        kcal: 56,
+        sugarG: 4.1,
+        sugarNote: `4.1 g oat maltose`,
+        factors: [
+          `Only 1.0 g protein per 100 ml`,
+          `Contains added canola oil`,
+          `Higher-GI maltose from oat starch`
+        ],
+        svgKey: `oatsideOriginal`
+      }
+    ],
+    takeaway: `Look past the 6 kcal difference—Farm Fresh Fresh Milk offers over 3x more complete protein with no added canola oil or phosphate stabilisers.`
+  }
+];
+
+let currentQuestionIndex = 0;
+let selectedOptionIndex = null;
+let score = 0;
+let hasSentResults = false; 
+let questionResults = [];
+let audioCtx = null;
+
+let persistedState = {
+  bestScore: 0,
+  totalRuns: 0,
+  webAppUrl: ``,
+  sheetsRows: []
+};
+
+function getAudioContext() {
+  try {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx.state === `suspended`) {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  } catch (e) {
+    return null;
+  }
+}
+
+function playClickSound() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = `triangle`;
+    osc.frequency.setValueAtTime(620, now);
+    osc.frequency.exponentialRampToValueAtTime(920, now + 0.06);
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.08);
+  } catch (e) { /* safe audio fallback */ }
+}
+
+function playCorrectChime() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const now = ctx.currentTime;
+    notes.forEach(function(freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `sine`;
+      const start = now + i * 0.07;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.14, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.25);
+    });
+  } catch (e) { /* safe audio fallback */ }
+}
+
+function playWrongBuzzer() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const freqs = [196, 146.83];
+    freqs.forEach(function(freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `sawtooth`;
+      const start = now + i * 0.14;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.09, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.18);
+    });
+  } catch (e) { /* safe audio fallback */ }
+}
+
+function playFanfare() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const seq = [
+      { f: 523.25, t: 0, d: 0.12 },
+      { f: 659.25, t: 0.11, d: 0.12 },
+      { f: 783.99, t: 0.22, d: 0.12 },
+      { f: 1046.5, t: 0.34, d: 0.22 },
+      { f: 783.99, t: 0.52, d: 0.1 },
+      { f: 1046.5, t: 0.63, d: 0.35 }
+    ];
+    const now = ctx.currentTime;
+    seq.forEach(function(n) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `triangle`;
+      const start = now + n.t;
+      osc.frequency.setValueAtTime(n.f, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.14, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + n.d);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + n.d + 0.02);
+    });
+  } catch (e) { /* safe audio fallback */ }
+}
+
+function escapeHtmlAttr(str) {
+  return String(str || ``)
+    .replace(/&/g, `&amp;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`);
+}
+
+function handleChoiceImgError(imgEl) {
+  if (!imgEl) return;
+  imgEl.hidden = true;
+  const stage = imgEl.parentElement;
+  if (!stage) return;
+  const fallback = stage.querySelector(`.choice-fallback-svg`);
+  if (fallback) fallback.hidden = false;
+}
+
+function buildChoiceMediaHtml(opt) {
+  const fallbackSvg = CHOICE_SVGS[opt.svgKey] || ``;
+  const bankId = PHOTO_BANK_IDS[opt.svgKey];
+  const bankImg = bankId ? document.getElementById(bankId) : null;
+  const photoSrc = bankImg ? (bankImg.getAttribute(`src`) || ``).trim() : ``;
+
+  if (photoSrc) {
+    return `<img class="choice-product-photo" src="${escapeHtmlAttr(photoSrc)}" alt="${escapeHtmlAttr(opt.name)}" onerror="handleChoiceImgError(this)">` +
+      `<span class="choice-fallback-svg" hidden>${fallbackSvg}</span>`;
+  }
+  return fallbackSvg;
+}
+
+function showScreen(screenId) {
+  const screens = [`screen-start`, `screen-quiz`, `screen-summary`];
+  screens.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      if (id === screenId) el.classList.add(`is-active`);
+      else el.classList.remove(`is-active`);
+    }
+  });
+}
+
+function startQuiz() {
+  playClickSound();
+  currentQuestionIndex = 0;
+  selectedOptionIndex = null;
+  score = 0;
+  hasSentResults = false;
+  questionResults = [];
+  renderQuestion();
+  showScreen(`screen-quiz`);
+}
+
+function renderQuestion() {
+  const q = QUIZ_DATA[currentQuestionIndex];
+  if (!q) return;
+  selectedOptionIndex = null;
+
+  const counterBadge = document.getElementById(`question-counter-badge`);
+  if (counterBadge) counterBadge.textContent = `Q ${currentQuestionIndex + 1} / ${QUIZ_DATA.length}`;
+
+  const scorePill = document.getElementById(`live-score-pill`);
+  if (scorePill) scorePill.textContent = `Score: ${score} / ${QUIZ_DATA.length}`;
+
+  const catLabel = document.getElementById(`quiz-category-label`);
+  if (catLabel) catLabel.textContent = q.category;
+
+  const qTitle = document.getElementById(`quiz-question-title`);
+  if (qTitle) qTitle.textContent = q.question;
+
+  for (let i = 0; i < QUIZ_DATA.length; i++) {
+    const seg = document.getElementById(`seg-${i}`);
+    if (!seg) continue;
+    seg.className = `progress-seg`;
+    if (i < questionResults.length) {
+      seg.classList.add(questionResults[i].isCorrect ? `is-correct` : `is-wrong`);
+    } else if (i === currentQuestionIndex) {
+      seg.classList.add(`is-current`);
+    }
+  }
+
+  const optionsList = document.getElementById(`options-list`);
+  if (optionsList) {
+    optionsList.innerHTML = q.options.map(function(opt, idx) {
+      const mediaHtml = buildChoiceMediaHtml(opt);
+      return `<button type="button" class="choice-card" id="opt-btn-${idx}" role="radio" aria-checked="false" onclick="selectOption(${idx})">` +
+        `<div class="choice-top-row">` +
+          `<span class="choice-badge">Choice ${opt.letter}</span>` +
+          `<span class="choice-side-tag">${opt.side}</span>` +
+        `</div>` +
+        `<div class="choice-art-stage" aria-hidden="true">${mediaHtml}</div>` +
+        `<div class="choice-info">` +
+          `<span class="choice-title">${opt.name}</span>` +
+          `<span class="choice-sub">${opt.sub}</span>` +
+        `</div>` +
+      `</button>`;
+    }).join(``);
+  }
+
+  const submitBtn = document.getElementById(`submit-answer-btn`);
+  if (submitBtn) submitBtn.disabled = true;
+}
+
+function selectOption(index) {
+  playClickSound();
+  selectedOptionIndex = index;
+  const q = QUIZ_DATA[currentQuestionIndex];
+  if (!q) return;
+
+  q.options.forEach(function(_, idx) {
+    const btn = document.getElementById(`opt-btn-${idx}`);
+    if (!btn) return;
+    const active = idx === index;
+    btn.classList.toggle(`is-selected`, active);
+    btn.setAttribute(`aria-checked`, active ? `true` : `false`);
+  });
+
+  const submitBtn = document.getElementById(`submit-answer-btn`);
+  if (submitBtn) submitBtn.disabled = false;
+}
+
+function sendResultsToSheet() {
+  const customUrl = (persistedState.webAppUrl || ``).trim();
+  const REAL_WEB_APP_URL = customUrl || `https://script.google.com/macros/s/AKfycbzADB9mVf9eQ-u30RL3B9llc_hI4NhKCMYh5Ld9HcFRRVoXTWxW7SgzCQxW2IU92rgHRQ/exec`;
+  if (!REAL_WEB_APP_URL) return;
+
+  // The game has global variables `questionResults` (array) and `score` (number)
+  const payload = {
+    sheetName: `Find Out The Healthy Drink`,
+    q1: questionResults[0] ? questionResults[0].picked : ``,
+    q2: questionResults[1] ? questionResults[1].picked : ``,
+    q3: questionResults[2] ? questionResults[2].picked : ``,
+    q4: questionResults[3] ? questionResults[3].picked : ``,
+    q5: questionResults[4] ? questionResults[4].picked : ``,
+    q6: questionResults[5] ? questionResults[5].picked : ``,
+    score: score,
+    total: 6,
+    accuracy: Math.round((score / 6) * 100) + `%`
+  };
+
+  console.log(`Sending data to Google Sheet...`, payload);
+
+  fetch(REAL_WEB_APP_URL, {
+    method: `POST`,
+    // IMPORTANT: Must use text/plain to avoid Google Apps Script CORS preflight errors
+    headers: { 'Content-Type': `text/plain` },
+    body: JSON.stringify(payload)
+  })
+    .then(function(res) { return res.text(); })
+    .then(function(text) { console.log(`✅ Google Sheet Response:`, text); })
+    .catch(function(err) { console.error(`❌ Send Failed:`, err); });
+}
+
+function submitAnswer() {
+  if (selectedOptionIndex === null) return;
+  const q = QUIZ_DATA[currentQuestionIndex];
+  if (!q) return;
+
+  const isCorrect = selectedOptionIndex === q.correctIndex;
+  if (isCorrect) {
+    score += 1;
+    playCorrectChime();
+  } else {
+    playWrongBuzzer();
+  }
+
+  const pickedOpt = q.options[selectedOptionIndex];
+  questionResults.push({
+    category: q.shortLabel,
+    isCorrect: isCorrect,
+    pickedName: pickedOpt.name,
+    answerName: q.options[q.correctIndex].name,
+    picked: `${pickedOpt.letter}) ${pickedOpt.name} (${isCorrect ? `Correct` : `Wrong`})`
+  });
+
+  const seg = document.getElementById(`seg-${currentQuestionIndex}`);
+  if (seg) {
+    seg.className = `progress-seg ${isCorrect ? `is-correct` : `is-wrong`}`;
+  }
+
+  const scorePill = document.getElementById(`live-score-pill`);
+  if (scorePill) scorePill.textContent = `Score: ${score} / ${QUIZ_DATA.length}`;
+
+  openFeedbackModal(q, isCorrect);
+}
+
+function renderMetricBars(containerId, q, metricKey, valueFormatter) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const maxVal = Math.max(q.options[0][metricKey], q.options[1][metricKey], 1);
+  const answerVal = Math.max(q.options[q.correctIndex][metricKey], 0.1);
+
+  container.innerHTML = q.options.map(function(opt, idx) {
+    const isRight = idx === q.correctIndex;
+    const isPicked = idx === selectedOptionIndex;
+    const val = opt[metricKey];
+
+    let tierClass = `is-healthy`;
+    if (!isRight) {
+      tierClass = val >= answerVal * 1.4 ? `is-high` : `is-moderate`;
+    }
+
+    const pct = val > 0 ? Math.max(10, Math.round((val / maxVal) * 100)) : 8;
+    const badgesHtml = (isPicked ? `<span class="mini-chip">Yours</span>` : ``) +
+      (isRight ? `<span class="mini-chip is-answer">Answer</span>` : ``);
+
+    return `<div class="bar-row">` +
+      `<div class="bar-label-line">` +
+        `<span class="bar-name-group">${opt.name} ${badgesHtml}</span>` +
+        `<span class="bar-val">${valueFormatter(opt)}</span>` +
+      `</div>` +
+      `<div class="lollipop-track">` +
+        `<div class="lollipop-fill ${tierClass}" style="width: ${pct}%;"></div>` +
+      `</div>` +
+    `</div>`;
+  }).join(``);
+}
+
+function openFeedbackModal(q, isCorrect) {
+  const badge = document.getElementById(`feedback-header-badge`);
+  const headerText = document.getElementById(`feedback-header-text`);
+  const pointsTag = document.getElementById(`feedback-points-tag`);
+
+  if (badge) {
+    badge.className = `verdict-pill ${isCorrect ? `is-correct` : `is-wrong`}`;
+  }
+  if (headerText) {
+    headerText.textContent = isCorrect ? `Correct!` : `Not Quite!`;
+  }
+  if (pointsTag) {
+    pointsTag.textContent = isCorrect ? `+1 PT` : `0 PTS`;
+  }
+
+  const targetTitle = document.getElementById(`feedback-target-title`);
+  if (targetTitle) targetTitle.textContent = q.targetLabel;
+
+  const unitLabel = document.getElementById(`comparison-unit-label`);
+  if (unitLabel) unitLabel.textContent = q.unit;
+
+  const sugarUnitLabel = document.getElementById(`sugar-unit-label`);
+  if (sugarUnitLabel) sugarUnitLabel.textContent = q.sugarUnit;
+
+  renderMetricBars(`calorie-bars-container`, q, `kcal`, function(opt) {
+    return `${opt.kcal} kcal`;
+  });
+
+  renderMetricBars(`sugar-bars-container`, q, `sugarG`, function(opt) {
+    return opt.sugarNote;
+  });
+
+  const factorsGrid = document.getElementById(`factors-comparison-grid`);
+  if (factorsGrid) {
+    factorsGrid.innerHTML = q.options.map(function(opt, idx) {
+      const isRight = idx === q.correctIndex;
+      const itemsHtml = opt.factors.map(function(f) {
+        return `<li>&bull; ${f}</li>`;
+      }).join(``);
+      const tag = isRight ? `<span class="mini-chip is-answer">Healthier</span>` : ``;
+      return `<div class="factor-card ${isRight ? `is-answer-card` : ``}">` +
+        `<div class="factor-card-title"><span>${opt.name}</span>${tag}</div>` +
+        `<ul class="factor-list">${itemsHtml}</ul>` +
+      `</div>`;
+    }).join(``);
+  }
+
+  const exp = document.getElementById(`feedback-explanation`);
+  if (exp) {
+    exp.innerHTML = `<strong>Takeaway:</strong> ${q.takeaway}`;
+  }
+
+  const nextBtn = document.getElementById(`next-question-btn`);
+  if (nextBtn) {
+    const isLast = currentQuestionIndex >= QUIZ_DATA.length - 1;
+    nextBtn.textContent = isLast ? `See Final Results \u2192` : `Next Question \u2192`;
+  }
+
+  const backdrop = document.getElementById(`feedback-modal-backdrop`);
+  if (backdrop) {
+    backdrop.classList.add(`is-open`);
+    backdrop.scrollTop = 0;
+    const modalBody = backdrop.querySelector(`.feedback-modal`);
+    if (modalBody) modalBody.scrollTop = 0;
+  }
+}
+
+function nextQuestion() {
+  playClickSound();
+  const backdrop = document.getElementById(`feedback-modal-backdrop`);
+  if (backdrop) backdrop.classList.remove(`is-open`);
+
+  if (currentQuestionIndex < QUIZ_DATA.length - 1) {
+    currentQuestionIndex += 1;
+    renderQuestion();
+  } else {
+    showSummaryScreen();
+    hasSentResults = true;
+  }
+}
+
+function buildSheetPayload(total, pct) {
+  return {
+    Time_Stamp: new Date().toISOString(),
+    Q1: questionResults[0] ? questionResults[0].picked : ``,
+    Q2: questionResults[1] ? questionResults[1].picked : ``,
+    Q3: questionResults[2] ? questionResults[2].picked : ``,
+    Q4: questionResults[3] ? questionResults[3].picked : ``,
+    Q5: questionResults[4] ? questionResults[4].picked : ``,
+    Q6: questionResults[5] ? questionResults[5].picked : ``,
+    Score: score,
+    Total: total,
+    Accuracy: `${pct}%`
+  };
+}
+
+async function showSummaryScreen() {
+  showScreen(`screen-summary`);
+  playFanfare();
+
+  const total = QUIZ_DATA.length;
+  const pct = Math.round((score / total) * 100);
+
+  const finalScoreEl = document.getElementById(`final-score-text`);
+  if (finalScoreEl) finalScoreEl.textContent = `${score} / ${total}`;
+
+  const accBadgeEl = document.getElementById(`final-accuracy-badge`);
+  if (accBadgeEl) accBadgeEl.textContent = `${pct}% Accuracy`;
+
+  const barFillEl = document.getElementById(`accuracy-bar-fill`);
+  if (barFillEl) barFillEl.style.width = `${pct}%`;
+
+  const progBarEl = document.getElementById(`accuracy-progressbar`);
+  if (progBarEl) progBarEl.setAttribute(`aria-valuenow`, String(pct));
+
+  const rankEl = document.getElementById(`summary-rank-text`);
+  if (rankEl) {
+    if (score >= 5) rankEl.textContent = `Spot-On! Malaysian Drink Nutrition Pro`;
+    else if (score >= 3) rankEl.textContent = `Great Effort! Healthy Sip Detective`;
+    else rankEl.textContent = `Nice Try \u2014 Have Another Go!`;
+  }
+
+  const breakdownGrid = document.getElementById(`summary-breakdown-grid`);
+  if (breakdownGrid) {
+    breakdownGrid.innerHTML = questionResults.map(function(res, i) {
+      const label = res.isCorrect ? `Correct \u2713` : `Wrong \u2717`;
+      const detail = res.isCorrect ? res.pickedName : `Picked ${res.pickedName}`;
+      return `<div class="breakdown-item ${res.isCorrect ? `is-hit` : `is-miss`}">` +
+        `<div class="breakdown-left">` +
+          `<span class="breakdown-q">Q${i + 1} &middot; ${res.category}</span>` +
+          `<span class="breakdown-drink">${detail}</span>` +
+        `</div>` +
+        `<span class="breakdown-status">${label}</span>` +
+      `</div>`;
+    }).join(``);
+  }
+
+  sendResultsToSheet();
+
+  persistedState.totalRuns = (persistedState.totalRuns || 0) + 1;
+  if (score > (persistedState.bestScore || 0)) {
+    persistedState.bestScore = score;
+  }
+
+  await logQuizRunLocally(buildSheetPayload(total, pct));
+  updateReturningBanner();
+}
+
+async function logQuizRunLocally(payload) {
+  if (!Array.isArray(persistedState.sheetsRows)) {
+    persistedState.sheetsRows = [];
+  }
+  persistedState.sheetsRows.push(payload);
+  if (persistedState.sheetsRows.length > 100) {
+    persistedState.sheetsRows = persistedState.sheetsRows.slice(-100);
+  }
+
+  try {
+    window.dispatchEvent(new CustomEvent(`healthyDrinkQuiz:sheetsSync`, { detail: payload }));
+  } catch (e) { /* safe fallback */ }
+
+  await saveAppStateSafe();
+  renderAdminTable();
+}
+
+async function saveWebAppUrl() {
+  playClickSound();
+  const input = document.getElementById(`admin-webapp-url`);
+  const noteEl = document.getElementById(`admin-status-note`);
+  if (!input) return;
+
+  persistedState.webAppUrl = input.value.trim();
+  await saveAppStateSafe();
+
+  if (noteEl) {
+    const count = (persistedState.sheetsRows || []).length;
+    noteEl.textContent = persistedState.webAppUrl
+      ? `Apps Script URL saved. ${count} row${count === 1 ? `` : `s`} logged.`
+      : `Apps Script URL cleared. ${count} row${count === 1 ? `` : `s`} logged locally.`;
+  }
+}
+
+function escapeCsvCell(val) {
+  const s = String(val === undefined || val === null ? `` : val).replace(/"/g, `""`);
+  return `"${s}"`;
+}
+
+function exportSheetsCsv() {
+  playClickSound();
+  const rows = persistedState.sheetsRows || [];
+  const header = `Time_Stamp,Q1,Q2,Q3,Q4,Q5,Q6,Score,Total,Accuracy`;
+  const lines = rows.map(function(r) {
+    return [
+      escapeCsvCell(r.Time_Stamp),
+      escapeCsvCell(r.Q1),
+      escapeCsvCell(r.Q2),
+      escapeCsvCell(r.Q3),
+      escapeCsvCell(r.Q4),
+      escapeCsvCell(r.Q5),
+      escapeCsvCell(r.Q6),
+      r.Score,
+      r.Total,
+      escapeCsvCell(r.Accuracy)
+    ].join(`,`);
+  });
+
+  const csvContent = [header].concat(lines).join(`\n`);
+  const noteEl = document.getElementById(`admin-status-note`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `healthy-drink-quiz-submissions.csv`
+    });
+    if (noteEl) noteEl.textContent = `Exported ${rows.length} row${rows.length === 1 ? `` : `s`} to CSV.`;
+  } else {
+    if (noteEl) noteEl.textContent = `CSV prepared (${rows.length} rows).`;
+  }
+}
+
+function renderAdminTable() {
+  const tbody = document.getElementById(`admin-table-body`);
+  const noteEl = document.getElementById(`admin-status-note`);
+  const urlInput = document.getElementById(`admin-webapp-url`);
+  const rows = persistedState.sheetsRows || [];
+
+  if (urlInput && urlInput.value !== (persistedState.webAppUrl || ``)) {
+    urlInput.value = persistedState.webAppUrl || ``;
+  }
+  if (noteEl) {
+    noteEl.textContent = `${rows.length} row${rows.length === 1 ? `` : `s`} logged.`;
+  }
+  if (!tbody) return;
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="10">No quiz submissions logged yet. Complete a run to log a row.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.slice().reverse().map(function(r) {
+    const scoreVal = r.Score !== undefined && r.Score !== null ? r.Score : ``;
+    const totalVal = r.Total !== undefined && r.Total !== null ? r.Total : ``;
+    return `<tr>` +
+      `<td>${r.Time_Stamp || ``}</td>` +
+      `<td>${r.Q1 || ``}</td>` +
+      `<td>${r.Q2 || ``}</td>` +
+      `<td>${r.Q3 || ``}</td>` +
+      `<td>${r.Q4 || ``}</td>` +
+      `<td>${r.Q5 || ``}</td>` +
+      `<td>${r.Q6 || ``}</td>` +
+      `<td>${scoreVal}</td>` +
+      `<td>${totalVal}</td>` +
+      `<td>${r.Accuracy || ``}</td>` +
+    `</tr>`;
+  }).join(``);
+}
+
+function openAdminModal() {
+  renderAdminTable();
+  const clearBtn = document.getElementById(`admin-clear-btn`);
+  if (clearBtn) {
+    clearBtn.dataset.armed = `false`;
+    clearBtn.textContent = `Clear Logs`;
+  }
+  const backdrop = document.getElementById(`admin-modal-backdrop`);
+  if (backdrop) backdrop.classList.add(`is-open`);
+}
+
+function closeAdminModal() {
+  const backdrop = document.getElementById(`admin-modal-backdrop`);
+  if (backdrop) backdrop.classList.remove(`is-open`);
+}
+
+async function clearAdminLogs(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to clear`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Clear Logs`;
+  persistedState.sheetsRows = [];
+  await saveAppStateSafe();
+  renderAdminTable();
+}
+
+document.addEventListener(`keydown`, function(e) {
+  if (e.altKey && e.shiftKey && (e.key === `A` || e.key === `a`)) {
+    e.preventDefault();
+    openAdminModal();
+  }
+});
+
+window.HealthyDrinkQuizAdmin = {
+  open: openAdminModal,
+  close: closeAdminModal,
+  exportCsv: exportSheetsCsv,
+  getRows: function() { return persistedState.sheetsRows || []; },
+  setWebAppUrl: async function(url) {
+    persistedState.webAppUrl = String(url || ``).trim();
+    await saveAppStateSafe();
+    renderAdminTable();
+  }
+};
+
+function playAgain() {
+  playClickSound();
+  hasSentResults = false;
+  showScreen(`screen-start`);
+}
+
+function updateReturningBanner() {
+  const strip = document.getElementById(`returning-strip`);
+  const bestEl = document.getElementById(`returning-best`);
+  const runsEl = document.getElementById(`returning-runs`);
+  if (!strip) return;
+
+  if ((persistedState.totalRuns || 0) > 0) {
+    strip.classList.add(`is-visible`);
+    if (bestEl) bestEl.textContent = `Best Score: ${persistedState.bestScore || 0} / ${QUIZ_DATA.length}`;
+    if (runsEl) {
+      const n = persistedState.totalRuns;
+      runsEl.textContent = `${n} ${n === 1 ? `Game` : `Games`} Completed`;
+    }
+  }
+}
+
+async function saveAppStateSafe() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(persistedState);
+    }
+  } catch (e) { /* safe fallback */ }
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const loaded = await window.notebookAppApi.getAppState();
+      if (loaded && typeof loaded === `object`) {
+        persistedState = {
+          bestScore: typeof loaded.bestScore === `number` ? loaded.bestScore : 0,
+          totalRuns: typeof loaded.totalRuns === `number` ? loaded.totalRuns : 0,
+          webAppUrl: typeof loaded.webAppUrl === `string` ? loaded.webAppUrl : ``,
+          sheetsRows: Array.isArray(loaded.sheetsRows) ? loaded.sheetsRows : []
+        };
+      }
+    }
+  } catch (e) { /* safe fallback */ }
+
+  updateReturningBanner();
+  renderAdminTable();
+
+  if (window.location.search.includes(`admin=1`) || window.location.hash === `#admin`) {
+    openAdminModal();
+  }
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (e) { /* safe fallback */ }
+}
+
+initApp();
+</script>
+</body>
+</html>
